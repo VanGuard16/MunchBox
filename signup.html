@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+</head>
+<body>
+    <h2>Signup</h2>
+    <form id="signup-form">
+        <input type="text" id="signup-username" placeholder="Username" required><br>
+        <input type="password" id="signup-password" placeholder="Password" required><br>
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <script>
+        document.getElementById("signup-form").addEventListener("submit", function(event) {
+            event.preventDefault();  // Prevent form from reloading the page
+            
+            let username = document.getElementById("signup-username").value;
+            let password = document.getElementById("signup-password").value;
+
+            console.log("Attempting signup with:", username, password);  // Debugging log
+
+            fetch("http://127.0.0.1:8000/api/register/", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username: username, password: password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log("Signup Response:", data);  // Debugging log
+
+                if (data.token) {
+                    alert("Signup successful! You can now log in.");
+                    window.location.href = "login.html";  // Redirect to login page
+                } else {
+                    alert("Error: " + JSON.stringify(data));
+                }
+            })
+            .catch(error => {
+                console.error("Fetch Error:", error);  // Debugging log
+                alert("An error occurred. Check the console.");
+            });
+        });
+    </script>
+</body>
+</html>
